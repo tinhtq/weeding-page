@@ -9,8 +9,8 @@
 
   /* ---- language ---- */
   var T = {
-    vi: { title: 'Tinh & Partner · Save the date', need: 'Vui lòng điền đầy đủ thông tin được yêu cầu.', ok: 'Cảm ơn bạn! Chúng mình đã nhận được phản hồi.', fail: 'Chưa gửi được. Bạn thử lại sau ít phút nhé.', sending: 'Đang gửi…', wishOk: 'Cảm ơn lời chúc của bạn!', copied: 'Đã sao chép số tài khoản.', photo: 'Ảnh', married: 'Chúng mình đã về chung một nhà' },
-    en: { title: 'Tinh & Partner · Save the date', need: 'Please fill in the required fields.', ok: 'Thank you! We have your reply.', fail: 'Could not send. Please try again shortly.', sending: 'Sending…', wishOk: 'Thank you for your wishes!', copied: 'Account number copied.', photo: 'Photo', married: 'We are married' }
+    vi: { title: 'Tinh & Partner · Save the date', need: 'Vui lòng điền đầy đủ thông tin được yêu cầu.', ok: 'Cảm ơn bạn! Chúng mình đã nhận được phản hồi.', fail: 'Chưa gửi được. Bạn thử lại sau ít phút nhé.', noconf: 'Biểu mẫu chưa được cấu hình. Vui lòng liên hệ trực tiếp cô dâu chú rể.', sending: 'Đang gửi…', wishOk: 'Cảm ơn lời chúc của bạn!', copied: 'Đã sao chép số tài khoản.', photo: 'Ảnh', married: 'Chúng mình đã về chung một nhà' },
+    en: { title: 'Tinh & Partner · Save the date', need: 'Please fill in the required fields.', ok: 'Thank you! We have your reply.', fail: 'Could not send. Please try again shortly.', noconf: 'This form is not configured yet. Please contact the couple directly.', sending: 'Sending…', wishOk: 'Thank you for your wishes!', copied: 'Account number copied.', photo: 'Photo', married: 'We are married' }
   };
   var btns = document.querySelectorAll('.lang button');
   function lang() { return root.dataset.l; }
@@ -116,9 +116,12 @@
   }
 
   /* ---- forms ---- */
-  function post(url, body) {
-    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  var ENDPOINT = (window.SHEETS_ENDPOINT || '').trim();
+  // text/plain keeps this a "simple" request, so Apps Script needs no CORS preflight.
+  function post(body) {
+    return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { if (!j || !j.ok) throw new Error('rejected'); return j; });
   }
   function invalid(el, bad) { if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); return bad; }
 
@@ -133,8 +136,9 @@
       (badName ? rf.name : rf.querySelector('input[name=attending]')).focus();
       return;
     }
+    if (!ENDPOINT) { rs.textContent = t.noconf; rs.className = 'status err'; return; }
     rs.textContent = t.sending;
-    post('api/rsvp', {
+    post({ type: 'rsvp',
       name: rf.name.value.trim(), attending: att.value, guests: Number(rf.guests.value) || 1, side: rf.side.value,
       diet: rf.diet.value.trim(), message: rf.message.value.trim(), website: rf.website.value
     }).then(function () { rs.textContent = t.ok; rf.reset(); })
@@ -150,9 +154,15 @@
     if (top && wall.firstChild) wall.insertBefore(li, wall.firstChild); else wall.appendChild(li);
     empty.hidden = true;
   }
-  fetch('api/wishes').then(function (r) { return r.json(); })
-    .then(function (rows) { rows.forEach(function (w) { addWish(w); }); })
-    .catch(function () {});
+  var SAMPLE = [
+    { name: 'Gia đình bạn Minh', message: 'Chúc hai bạn trăm năm hạnh phúc, mãi bên nhau như hôm nay. (lời chúc mẫu)' },
+    { name: 'Lan', message: 'Chúc mừng hai bạn! Hẹn gặp trong ngày vui. (lời chúc mẫu)' }
+  ];
+  if (ENDPOINT) {
+    fetch(ENDPOINT + (ENDPOINT.indexOf('?') < 0 ? '?' : '&') + 'action=wishes').then(function (r) { return r.json(); })
+      .then(function (rows) { rows.forEach(function (w) { addWish(w); }); })
+      .catch(function () { SAMPLE.forEach(function (w) { addWish(w); }); });
+  } else SAMPLE.forEach(function (w) { addWish(w); });
 
   var wf = $('#wish-form'), ws = $('#wish-status');
   wf.addEventListener('submit', function (e) {
@@ -161,9 +171,10 @@
     var b1 = invalid(wf.name, !wf.name.value.trim()), b2 = invalid(wf.message, !wf.message.value.trim());
     ws.className = 'status';
     if (b1 || b2) { ws.textContent = t.need; ws.className = 'status err'; (b1 ? wf.name : wf.message).focus(); return; }
+    if (!ENDPOINT) { ws.textContent = t.noconf; ws.className = 'status err'; return; }
     ws.textContent = t.sending;
-    post('api/wishes', { name: wf.name.value.trim(), message: wf.message.value.trim(), website: wf.website.value })
-      .then(function (res) { if (res.wish) addWish(res.wish, true); ws.textContent = t.wishOk; wf.reset(); })
+    post({ type: 'wish', name: wf.name.value.trim(), message: wf.message.value.trim(), website: wf.website.value })
+      .then(function (res) { addWish({ name: wf.name.value.trim(), message: wf.message.value.trim() }, true); ws.textContent = t.wishOk; wf.reset(); })
       .catch(function () { ws.textContent = t.fail; ws.className = 'status err'; });
   });
 
