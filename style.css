@@ -122,6 +122,19 @@ section{padding:clamp(5rem,13vw,10rem) var(--gut)}
 .chapters figure{margin:0;overflow:hidden}
 .chapters img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .chapters .when{font:400 .7rem/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--clay);margin-bottom:.9rem}
+
+/* proposal video: click-to-load. Flip orientation with --vid-w / --vid-h (9x16 portrait, 16x9 landscape). */
+.proposal{max-width:64rem;margin:clamp(4rem,10vw,7rem) auto 0;text-align:center}
+.vid{--vid-w:9;--vid-h:16;aspect-ratio:var(--vid-w)/var(--vid-h);width:min(100%,calc(80vh*var(--vid-w)/var(--vid-h)),40rem);margin:0 auto;background:var(--ink);position:relative}
+.vid iframe,.vid-poster{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-poster{padding:0;cursor:pointer;background:var(--ink);color:#fbf8f2;overflow:hidden;font:inherit}
+.vid-poster img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;filter:brightness(.55);transition:filter .6s,transform 1.2s}
+.vid-poster:hover img,.vid-poster:focus-visible img{filter:brightness(.7);transform:scale(1.03)}
+.vid-play{position:absolute;left:50%;top:46%;width:4.5rem;height:4.5rem;margin:-2.25rem 0 0 -2.25rem;border:1px solid #fbf8f2;border-radius:50%}
+.vid-play::after{content:"";position:absolute;left:50%;top:50%;margin:-.55rem 0 0 -.3rem;border-style:solid;border-width:.55rem 0 .55rem .95rem;border-color:transparent transparent transparent #fbf8f2}
+.vid-cap{position:absolute;left:0;right:0;bottom:2rem;font:italic 400 clamp(1.3rem,4vw,1.7rem)/1.2 var(--serif)}
+.vid-link{margin-top:1.2rem;font-size:.85rem}
+.vid-link a{color:var(--ink-soft);text-underline-offset:.25em}
 .chapters h3{font-size:clamp(1.9rem,6vw,2.8rem);margin-bottom:.8rem}
 .chapters li p:last-child{color:var(--ink-soft);max-width:34ch}
 @media(min-width:900px){
