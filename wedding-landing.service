@@ -1,0 +1,11 @@
+[Unit]
+Description=Wedding landing
+After=network.target
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/wedding-landing
+Environment=PORT=8081
+ExecStart=/usr/bin/python3 /home/ubuntu/wedding-landing/server.py
+Restart=always
+[Install]
+WantedBy=multi-user.target
