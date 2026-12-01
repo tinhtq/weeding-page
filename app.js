@@ -187,4 +187,13 @@
       if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, done); else done();
     });
   });
+
+  /* ---- proposal video: load the Drive iframe only on click ---- */
+  var vp = document.querySelector('.vid-poster');
+  if (vp) vp.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = vp.dataset.src; f.title = 'Video cầu hôn / The proposal';
+    f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true; f.loading = 'lazy';
+    vp.replaceWith(f); f.focus();
+  });
 })();
