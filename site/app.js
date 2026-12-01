@@ -134,7 +134,7 @@
       return;
     }
     rs.textContent = t.sending;
-    post('/api/rsvp', {
+    post('api/rsvp', {
       name: rf.name.value.trim(), attending: att.value, guests: Number(rf.guests.value) || 1, side: rf.side.value,
       diet: rf.diet.value.trim(), message: rf.message.value.trim(), website: rf.website.value
     }).then(function () { rs.textContent = t.ok; rf.reset(); })
@@ -150,7 +150,7 @@
     if (top && wall.firstChild) wall.insertBefore(li, wall.firstChild); else wall.appendChild(li);
     empty.hidden = true;
   }
-  fetch('/api/wishes').then(function (r) { return r.json(); })
+  fetch('api/wishes').then(function (r) { return r.json(); })
     .then(function (rows) { rows.forEach(function (w) { addWish(w); }); })
     .catch(function () {});
 
@@ -162,7 +162,7 @@
     ws.className = 'status';
     if (b1 || b2) { ws.textContent = t.need; ws.className = 'status err'; (b1 ? wf.name : wf.message).focus(); return; }
     ws.textContent = t.sending;
-    post('/api/wishes', { name: wf.name.value.trim(), message: wf.message.value.trim(), website: wf.website.value })
+    post('api/wishes', { name: wf.name.value.trim(), message: wf.message.value.trim(), website: wf.website.value })
       .then(function (res) { if (res.wish) addWish(res.wish, true); ws.textContent = t.wishOk; wf.reset(); })
       .catch(function () { ws.textContent = t.fail; ws.className = 'status err'; });
   });
