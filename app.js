@@ -1,7 +1,7 @@
 (function () {
   'use strict';
-  // PLACEHOLDER: wedding date and time (Vietnam time). Change this one line.
-  var WEDDING = new Date('2027-05-15T10:00:00+07:00');
+  // Countdown target: 17/01/2027 (Thành hôn); the 10:00 time is a PLACEHOLDER (Vietnam time). Change this one line.
+  var WEDDING = new Date('2027-01-17T10:00:00+07:00');
 
   var root = document.documentElement;
   root.classList.add('js');
@@ -9,8 +9,8 @@
 
   /* ---- language ---- */
   var T = {
-    vi: { title: 'Tinh & Partner · Save the date', need: 'Vui lòng điền đầy đủ thông tin được yêu cầu.', ok: 'Cảm ơn bạn! Chúng mình đã nhận được phản hồi.', fail: 'Chưa gửi được. Bạn thử lại sau ít phút nhé.', noconf: 'Biểu mẫu chưa được cấu hình. Vui lòng liên hệ trực tiếp cô dâu chú rể.', sending: 'Đang gửi…', wishOk: 'Cảm ơn lời chúc của bạn!', copied: 'Đã sao chép số tài khoản.', photo: 'Ảnh', married: 'Chúng mình đã về chung một nhà' },
-    en: { title: 'Tinh & Partner · Save the date', need: 'Please fill in the required fields.', ok: 'Thank you! We have your reply.', fail: 'Could not send. Please try again shortly.', noconf: 'This form is not configured yet. Please contact the couple directly.', sending: 'Sending…', wishOk: 'Thank you for your wishes!', copied: 'Account number copied.', photo: 'Photo', married: 'We are married' }
+    vi: { title: 'Quang Tịnh & Mỹ Trâm · Save the date', need: 'Vui lòng điền đầy đủ thông tin được yêu cầu.', ok: 'Cảm ơn bạn! Chúng mình đã nhận được phản hồi.', fail: 'Chưa gửi được. Bạn thử lại sau ít phút nhé.', noconf: 'Biểu mẫu chưa được cấu hình. Vui lòng liên hệ trực tiếp cô dâu chú rể.', sending: 'Đang gửi…', wishOk: 'Cảm ơn lời chúc của bạn!', copied: 'Đã sao chép số tài khoản.', photo: 'Ảnh', married: 'Chúng mình đã về chung một nhà' },
+    en: { title: 'Quang Tịnh & Mỹ Trâm · Save the date', need: 'Please fill in the required fields.', ok: 'Thank you! We have your reply.', fail: 'Could not send. Please try again shortly.', noconf: 'This form is not configured yet. Please contact the couple directly.', sending: 'Sending…', wishOk: 'Thank you for your wishes!', copied: 'Account number copied.', photo: 'Photo', married: 'We are married' }
   };
   var btns = document.querySelectorAll('.lang button');
   function lang() { return root.dataset.l; }

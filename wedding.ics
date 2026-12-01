@@ -12,27 +12,27 @@ TZNAME:ICT
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:vu-quy@tinh-partner-wedding
+UID:vu-quy@quangtinh-mytram-wedding
 DTSTAMP:20261130T000000Z
-DTSTART;TZID=Asia/Ho_Chi_Minh:20270515T080000
-DTEND;TZID=Asia/Ho_Chi_Minh:20270515T093000
-SUMMARY:Lễ vu quy · Tinh & Partner
+DTSTART;TZID=Asia/Ho_Chi_Minh:20270116T080000
+DTEND;TZID=Asia/Ho_Chi_Minh:20270116T093000
+SUMMARY:Lễ vu quy · Quang Tịnh & Mỹ Trâm
 LOCATION:[Địa chỉ nhà gái]
 END:VEVENT
 BEGIN:VEVENT
-UID:thanh-hon@tinh-partner-wedding
+UID:thanh-hon@quangtinh-mytram-wedding
 DTSTAMP:20261130T000000Z
-DTSTART;TZID=Asia/Ho_Chi_Minh:20270515T100000
-DTEND;TZID=Asia/Ho_Chi_Minh:20270515T113000
-SUMMARY:Lễ thành hôn · Tinh & Partner
+DTSTART;TZID=Asia/Ho_Chi_Minh:20270117T100000
+DTEND;TZID=Asia/Ho_Chi_Minh:20270117T113000
+SUMMARY:Lễ thành hôn · Quang Tịnh & Mỹ Trâm
 LOCATION:[Địa chỉ nhà trai]
 END:VEVENT
 BEGIN:VEVENT
-UID:tiec-cuoi@tinh-partner-wedding
+UID:tiec-cuoi@quangtinh-mytram-wedding
 DTSTAMP:20261130T000000Z
-DTSTART;TZID=Asia/Ho_Chi_Minh:20270515T180000
-DTEND;TZID=Asia/Ho_Chi_Minh:20270515T210000
-SUMMARY:Tiệc cưới · Tinh & Partner
+DTSTART;TZID=Asia/Ho_Chi_Minh:20270117T180000
+DTEND;TZID=Asia/Ho_Chi_Minh:20270117T210000
+SUMMARY:Tiệc cưới · Quang Tịnh & Mỹ Trâm
 LOCATION:[Tên trung tâm tiệc cưới\, địa chỉ]
 END:VEVENT
 END:VCALENDAR
