@@ -9,8 +9,8 @@
 
   /* ---- language ---- */
   var T = {
-    vi: { title: 'Quang Tịnh & Mỹ Trâm · Save the date', need: 'Vui lòng điền đầy đủ thông tin được yêu cầu.', ok: 'Cảm ơn bạn! Chúng mình đã nhận được phản hồi.', fail: 'Chưa gửi được. Bạn thử lại sau ít phút nhé.', noconf: 'Biểu mẫu chưa được cấu hình. Vui lòng liên hệ trực tiếp cô dâu chú rể.', sending: 'Đang gửi…', wishOk: 'Cảm ơn lời chúc của bạn!', copied: 'Đã sao chép số tài khoản.', photo: 'Ảnh', married: 'Chúng mình đã về chung một nhà' },
-    en: { title: 'Quang Tịnh & Mỹ Trâm · Save the date', need: 'Please fill in the required fields.', ok: 'Thank you! We have your reply.', fail: 'Could not send. Please try again shortly.', noconf: 'This form is not configured yet. Please contact the couple directly.', sending: 'Sending…', wishOk: 'Thank you for your wishes!', copied: 'Account number copied.', photo: 'Photo', married: 'We are married' }
+    vi: { title: 'Quang Tịnh & Mỹ Trâm · Save the date', need: 'Vui lòng điền đầy đủ thông tin được yêu cầu.', ok: 'Cảm ơn bạn! Chúng mình đã nhận được phản hồi.', fail: 'Chưa gửi được. Bạn thử lại sau ít phút nhé.', noconf: 'Biểu mẫu chưa được cấu hình. Vui lòng liên hệ trực tiếp cô dâu chú rể.', sending: 'Đang gửi…', wishOk: 'Cảm ơn lời chúc của bạn!', photo: 'Ảnh', married: 'Chúng mình đã về chung một nhà' },
+    en: { title: 'Quang Tịnh & Mỹ Trâm · Save the date', need: 'Please fill in the required fields.', ok: 'Thank you! We have your reply.', fail: 'Could not send. Please try again shortly.', noconf: 'This form is not configured yet. Please contact the couple directly.', sending: 'Sending…', wishOk: 'Thank you for your wishes!', photo: 'Photo', married: 'We are married' }
   };
   var btns = document.querySelectorAll('.lang button');
   function lang() { return root.dataset.l; }
@@ -176,16 +176,6 @@
     post({ type: 'wish', name: wf.name.value.trim(), message: wf.message.value.trim(), website: wf.website.value })
       .then(function (res) { addWish({ name: wf.name.value.trim(), message: wf.message.value.trim() }, true); ws.textContent = t.wishOk; wf.reset(); })
       .catch(function () { ws.textContent = t.fail; ws.className = 'status err'; });
-  });
-
-  /* ---- copy account number ---- */
-  var cs = $('#copy-status');
-  document.querySelectorAll('[data-copy]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var v = document.getElementById(b.dataset.copy).textContent.replace(/\s+/g, '');
-      var done = function () { cs.textContent = T[lang()].copied; };
-      if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, done); else done();
-    });
   });
 
   /* ---- proposal video: load the Drive iframe only on click ---- */

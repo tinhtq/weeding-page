@@ -12,8 +12,8 @@ Trang tĩnh (HTML/CSS/JS), chạy được trên GitHub Pages. Địa chỉ: htt
 Làm theo `docs/SETUP-SHEETS.md`, rồi dán URL vào `config.js` (`SHEETS_ENDPOINT`). Khi để trống, form báo "chưa được cấu hình".
 
 ## Việc còn phải điền
-- Đã điền: tên (Quang Tịnh & Mỹ Trâm), 16/01/2027 Lễ Vu quy, 17/01/2027 Lễ Thành hôn + Tiệc cưới (âm lịch 09 và 10 tháng Chạp năm Bính Ngọ). Còn lại: giờ, địa điểm, `[Thành phố]`, tên bố mẹ, số điện thoại, ngân hàng (đang là placeholder, gạch chân chấm).
-- Bản đồ và link chỉ đường (đang trỏ Hanoi mẫu), số tài khoản và QR mừng cưới (`img/qr1.svg`, `img/qr2.svg` là mẫu).
+- Đã điền: tên (Quang Tịnh & Mỹ Trâm), 16/01/2027 Lễ Vu quy, 17/01/2027 Lễ Thành hôn + Tiệc cưới (âm lịch 09 và 10 tháng Chạp năm Bính Ngọ). Còn lại: giờ, địa điểm, `[Thành phố]`, tên bố mẹ, số điện thoại (đang là placeholder, gạch chân chấm).
+- Bản đồ và link chỉ đường (đang trỏ Hanoi mẫu).
 - Ảnh thật thay ảnh mẫu trong `img/` (xem `CREDITS.md`), file lịch `wedding.ics`.
 - `og:image` và `og:url` trong `index.html` đã trỏ tới `https://tinhtq.github.io/weeding-page/`. Nếu đổi tên repo hoặc dùng tên miền riêng, sửa lại hai dòng này.
 - Mọi đường dẫn đều tương đối nên chạy được dưới `/weeding-page/`.

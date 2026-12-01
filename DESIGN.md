@@ -17,9 +17,8 @@ Round 1 was rejected as "not a wedding site", and the follow-up feedback called 
 5. Album ảnh cưới: 10-photo CSS-columns masonry, native `<dialog>` lightbox with arrows, swipe and keyboard.
 6. Thời gian & địa điểm: Lễ vu quy, Lễ thành hôn, Tiệc cưới, `wedding.ics` download, Google Map embed, directions button, dress code.
 7. RSVP: attend yes/no, number of guests, side, dietary, note. Stored server-side.
-8. Hộp mừng cưới: two accounts with QR and copy-number button.
-9. Sổ lưu bút: wishes wall, persisted server-side and shown newest first.
-10. Thank-you footer over a dark photo.
+8. Sổ lưu bút: wishes wall, persisted server-side and shown newest first.
+9. Thank-you footer over a dark photo.
 
 Floating controls: VI/EN toggle and music button top-right. Music is off by default and only starts on tap. A pill nav appears at the bottom once the hero scrolls away (thumb reach on phones).
 
@@ -33,7 +32,6 @@ Floating controls: VI/EN toggle and music button top-right. Music is off by defa
 | Album | Yes | None; columns end unevenly, which is normal for masonry |
 | Events | Yes once the map loads | Map placeholder box with "loading" text instead of an empty grey block |
 | RSVP | Yes | Old-style figure "1" looked like "ı"; set lining numerals |
-| Gift | Acceptable, QR is a sample | None |
 | Guestbook | Yes | Wishes are rendered as text (HTML is not interpreted) |
 | Thank you | Yes | None |
 | Global | | Skip link was showing in captures; now hidden until focused |
