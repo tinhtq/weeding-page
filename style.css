@@ -99,7 +99,7 @@ section{padding:clamp(5rem,13vw,10rem) var(--gut)}
 .families{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:46rem;margin:0 auto 4rem;text-align:center;font-size:.9rem;line-height:1.7}
 .fam-h{font:400 .68rem/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--clay);margin-bottom:1rem}
 .families .addr{margin-top:.7rem;color:var(--ink-soft);font-size:.82rem}
-.card{max-width:40rem;margin:0 auto;text-align:center;padding:clamp(3rem,8vw,5rem) clamp(1.5rem,6vw,4rem);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-8px;background:#f8f4ec}
+.card{max-width:40rem;margin-inline:auto;text-align:center;padding:clamp(3rem,8vw,5rem) clamp(1.5rem,6vw,4rem);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-8px;background:#f8f4ec}
 .card-top{font:italic 400 clamp(1.6rem,6vw,2.2rem)/1.2 var(--serif)}
 .card-sub{margin-top:.6rem;color:var(--ink-soft);font-size:.92rem}
 .card-names{margin:2.6rem 0;display:flex;flex-direction:column;align-items:center}
@@ -108,7 +108,11 @@ section{padding:clamp(5rem,13vw,10rem) var(--gut)}
 .card-names .amp{font:italic 400 1.8rem/1 var(--serif);color:var(--clay);margin:1rem 0 .2rem}
 .card-date{font-size:.92rem;line-height:1.9}
 .card-date strong{font:500 1.35rem/1.6 var(--serif);letter-spacing:.02em}
-.card-date .lunar{color:var(--ink-soft);font-size:.82rem}
+.card-date .lunar{display:block;color:var(--ink-soft);font-size:.82rem}
+.card-date strong{display:block}
+.cd-ev{display:block}
+.cd-ev+.cd-ev{margin-top:1.8rem}
+.cd-name{display:block;font:500 .68rem/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--clay);margin:.2rem 0 .6rem}
 .card-foot{margin-top:2.2rem;font:italic 400 1.1rem/1.5 var(--serif);color:var(--ink-soft)}
 
 /* ---------- 3. story ---------- */
@@ -235,4 +239,7 @@ section{padding:clamp(5rem,13vw,10rem) var(--gut)}
 }
 
 /* Cormorant defaults to old-style figures (1 looks like i). Use lining figures everywhere. */
-body,input,select,textarea,button{font-variant-numeric:lining-nums}
+/* The `font` shorthand resets font-variant-numeric, so a plain body rule never reached most serif text.
+   :not(#_) lifts specificity above every class rule. */
+*:not(#_){font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.count b:not(#_),.acct:not(#_){font-variant-numeric:lining-nums tabular-nums}

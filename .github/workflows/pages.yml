@@ -22,6 +22,11 @@ jobs:
           mkdir _site
           cp index.html credits.html app.js config.js style.css fonts.css music.wav wedding.ics .nojekyll _site/
           cp -r img fonts _site/
+      - name: Cache-bust CSS/JS (source files stay unversioned)
+        run: |
+          V="${GITHUB_SHA::7}"
+          sed -i -E "s#(href|src)=\"(style\.css|fonts\.css|app\.js|config\.js)\"#\1=\"\2?v=${V}\"#g" _site/*.html
+          grep -c "?v=${V}" _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
